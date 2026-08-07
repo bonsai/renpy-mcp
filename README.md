@@ -12,9 +12,9 @@ Ren'Py ビジュアルノベルプロジェクトを AI アシスタントから
 | `renpy_list_screens` | screen 定義一覧 |
 | `renpy_add_label` | ラベルブロックを追記 |
 | `renpy_add_character` | Character 定義を追加 |
-| `renpy_validate` | .rpy 構文チェック |
+| `renpy_validate` | .rpy 構文チェック（独自パーサー） |
 | `renpy_summary` | プロジェクト概要 JSON |
-| `renpy_run` | Ren'Py SDK でゲームを起動 |
+| `renpy_run` | Ren'Py SDK で起動。`no_display=true` なら lint で検証 |
 | `renpy_sdk_path` | SDK パス確認 |
 
 ## Setup

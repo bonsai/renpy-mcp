@@ -142,16 +142,31 @@ def _run_game(project_path: str, sdk_path: str, no_display: bool) -> dict:
     if not sdk:
         raise ValueError("Ren'Py SDK が見つかりません。RENPY_SDK を設定してください。")
 
-    cmd = [os.path.join(sdk, "renpy.py"), os.path.abspath(project_path)]
+    # SDK 同梱の python で renpy.py を起動する
+    # （Linux: lib/py3-linux-x86_64/python, macOS: py3-mac-universal, Windows: py3-windows-x86_64）
+    py_candidates = [
+        os.path.join(sdk, "lib", "py3-linux-x86_64", "python"),
+        os.path.join(sdk, "lib", "py3-mac-universal", "python"),
+        os.path.join(sdk, "lib", "py3-windows-x86_64", "python.exe"),
+        os.path.join(sdk, "lib", "py3-windows-x86_64", "python"),
+    ]
+    py = next((p for p in py_candidates if os.path.isfile(p)), None)
+    if not py:
+        raise ValueError(f"SDK の python が見つかりません: {sdk}")
+
+    cmd = [py, os.path.join(sdk, "renpy.py"), os.path.abspath(project_path)]
     if no_display:
-        cmd.append("--no-register")
+        # headless 検証: lint で構文・変数・画像参照をチェック
+        cmd.append("lint")
+    else:
+        cmd.append("run")
 
     try:
         proc = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
-            timeout=5,
+            timeout=15,
             cwd=sdk,
             env={**os.environ, "RENPY_SDK": sdk},
         )
@@ -191,7 +206,9 @@ def renpy_create_project(name: str, base_dir: str = os.path.expanduser("~/RenPy"
     """
     project_dir = _create_project(name, base_dir)
     summary = project_summary(os.path.join(project_dir, "game"))
-    return f"created: {project_dir}\n{summary}"
+    return json.dumps(
+        {"created": project_dir, **summary}, ensure_ascii=False, indent=2
+    )
 
 
 @server.tool()
