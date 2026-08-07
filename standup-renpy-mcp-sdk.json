@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "title": "Ren'Py SDK をそのまま取り入れる方式はなかったのか ～CLI/MCP/SDK直利用の検討～",
+    "version": "1.0",
+    "format": "standup_comedy",
+    "venue": "TODO: venue を設定",
+    "duration_estimate_minutes": 7,
+    "performer": "bons",
+    "tags": ["Ren'Py", "MCP", "CLI", "SDK", "Python", "深夜の Madd Snell", "開発あるある"]
+  },
+  "setting": {
+    "place": "開発合宿 2日目 23:45 会場の隅",
+    "props": ["ノートPC", "renpy-8.3.6-sdk ディレクトリ", "空の energy drink 缶 x3", "README.md"],
+    "audience": "眠いけど笑いたいエンジニア 6名",
+    "lighting": "スポットライトが TCP 3ウェイハンドシェイクしている"
+  },
+  "preamble": [
+    {
+      "type": "instruction",
+      "expect": "让观众当中有人今晚装过 MCP Python SDK"
+    },
+    {
+      "type": "instruction",
+      "expect": "自行判断是否使用 emoji，但使用的话请用 \\u23f3（沙漏）"
+    }
+  ],
+  "routine": [
+    {
+      "id": "00_opening",
+      "title": "オープニング",
+      "delivery": "one_liner",
+      "lines": [
+        {"ja": "こんばんは。", "timing": 0},
+        {"ja": "僕は昨日、Ren'Py の MCP サーバーを作ろうと思いました。", "timing": 2},
+        {"ja": "『思いました』過去形です。", "timing": 5},
+
+        {"ja": "Docs に書いてある `from mcp.server.fastmcp import FastMCP` ってヤツ、多いですよね。", "timing": 8},
+        {"ja": "あれ、SDK 2.0 では消えてるんですよ。", "timing": 11},
+        {"ja": "『えっ、消えてるんですか、消えました』", "timing": 13},
+        {"ja": "『あなたの代わりは `MCPServer` がやります』", "timing": 15},
+
+        {"ja": "ないない前提で設計して、気づけばもう .venv が爆誕してる。", "timing": 18},
+        {"ja": "これが MCP の First season か……と、9時間前の僕に謝りたい。", "timing": 20}
+      ]
+    },
+
+    {
+      "id": "10_diary",
+      "title": "3つのルート",
+      "delivery": "story",
+      "lines": [
+        {"ja": "去年、大手ゲーム開発者が Ren'Py SDK を GitHub で fork して、「あれ、この SDK のまま使えるんじゃね？」と呟いたんです。", "timing": 0},
+        {"ja": "それを見て僕も思ったんです。『えっ、Ren'Py SDK のまま使えるんじゃね？』", "timing": 3},
+        {"ja": "確認のため、GitHub の草履……じゃなくて、リポジトリを clone して、README を読んだら、", "timing": 6},
+        {"ja": "1行目に『Ren'Py SDK に入っている renpy.sh がある状態で、そのまま MCP トランスポートを渡せます』", "timing": 9},
+        {"ja": "『……ふむ。CLI にしろ MCP にしろ、SDK パスさえ通ってれば全部いけるのでは？』", "timing": 12},
+
+        {"ja": "これが『3つのルート』問題です。", "timing": 16},
+        {"ja": "あるのは CLI ルート、MCP ルート、そして SDK 直ルート……ある意味シークレットエンド。", "timing": 18}
+      ]
+    },
+    {
+      "id": "20_cli_route",
+      "title": "CLI ルート",
+      "delivery": "section",
+      "lines": [
+        {"ja": "まず CLI ルート。これがいちばん素朴です。", "timing": 0},
+        {"ja": "`pip install renpy-cli` して、`renpy new mygame` でプロジェクト生成、`renpy run` で起動、`renpy validate` で構文チェック、`renpy labels` でラベル一覧……", "timing": 3},
+        {"ja": "『あれ、これ pygame_sdl2 の解決を全部 Python で書く必要があるのでは？』", "timing": 6},
+        {"ja": "……はい。CLI ルートに入ると、`pygame_sdl2` ビルド沼と、Ren'Py の GUI を持たせないバッチ動作用 Python に関する沼が合流します。", "timing": 9},
+        {"ja": "何も知らない人は安定の沼を見て「あ、やっぱり GUI を持たせよう」と言って MCP ルートへ戻る。", "timing": 12},
+
+        {"ja": "はい、僕がこれでした。", "timing": 15},
+        {"ja": "30分後に MCP ルートヒルを出迎えたのは『SDK の stdio transport を乗っけるだけ』って提案をくださった先人でした。", "timing": 17}
+      ]
+    },
+    {
+      "id": "30_mcp_route",
+      "title": "MCP ルート",
+      "delivery": "section",
+      "lines": [
+        {"ja": "次に MCP ルート。これが流行りです。DeepSeek も Anthropic もやってます。", "timing": 0},
+        {"ja": "`FastMCP` を継承して MCP ツールを定義する。AI から使えて感動的。", "timing": 3},
+        {"ja": "ただ v1 と v2 で import パスが違って……", "timing": 6},
+        {"ja": "v1: `from mcp.server.fastmcp import FastMCP`", "timing": 8},
+        {"ja": "v2: `from mcp.server.mcpserver import MCPServer`", "timing": 10},
+        {"ja": "『`fast` が消えて `mcp` が2個になった』", "timing": 12},
+
+        {"ja": "この違いに気づかず1時間ハマるのが、MCP 検定2級の必修科目です。", "timing": 16},
+        {"ja": "3級は『FastMCP って何の略？』→『Fast Model Context Protocol』→正解は『Fast Maybe Correct Path』", "timing": 19},
+        {"ja": "……あ、これ来週の cdq で使おう。", "timing": 22}
+      ]
+    },
+    {
+      "id": "40_sdk_route",
+      "title": "SDK 直ルート（シークレットエンド）",
+      "delivery": "section",
+      "lines": [
+        {"ja": "で、3つ目。Ren'Py SDK をそのまま使うルート。これが今日の結論です。", "timing": 0},
+        {"ja": "Ren'Py SDK には `renpy.sh` が入っていて、コイツは `renpy.py` を起動する wrapper で、さらに `renpy.py` は……", "timing": 3},
+        {"ja": "内部では `pygame_sdl2` と `renpy` パッケージを import して、CLI subcommand を解釈します。", "timing": 6},
+        {"ja": "つまり `pygame_sdl2` と `renpy` が site-packages に入っていれば、普通の Python スクリプトから `import renpy` できる。", "timing": 9},
+
+        {"ja": "これが3つのルートのいちばん下にある梯子の裏口です。", "timing": 16},
+        {"ja": "ただしこのルート、Entry 条件が2つあります。", "timing": 18},
+        {"ja": "[1] `renpy.py` が import できること（=tk を含む pygame_sdl2 の full build）", "timing": 21},
+        {"ja": "[2] `python -m renpy` が動くこと", "timing": 23},
+        {"ja": "第1の沼地は Ren'Py SDK 展開後の `lib/linux-x86_64-3.9/` を `sys.path` に足すと一撃解決することを、今日、深夜2時に知りました。", "timing": 26},
+        {"ja": "第2の沼地は `PYTHONPATH` 向けに `lib/linux-x86_64-3.9/` を追加するだけ……", "timing": 30},
+        {"ja": "『えっ、それだけ？』 はい、それだけでした。", "timing": 33},
+
+        {"ja": "『SDK をそのまま取り入れる』って、要するにこれのことでした。", "timing": 38},
+        {"ja": "Wrapper を自作して頑張る必要、なかったんです。", "timing": 41}
+      ]
+    },
+    {
+      "id": "50_fish",
+      "title": "話の終わり〜釣りの話",
+      "delivery": "closing",
+      "lines": [
+        {"ja": "昔、釣りに行ったら、先輩が『魚を上げるな。釣り上げろ』って言いました。", "timing": 0},
+        {"ja": "今日、僕は TCP ポートの海で、fastmcp と mcpserver という二匹の魚を対応させようとしていました。", "timing": 4},
+        {"ja": "結局、HOST PATH の中で魚の居場所が変わってただけでした。", "timing": 8},
+
+        {"ja": "でも、沼というのはこういうものです。", "timing": 12},
+        {"ja": "上がって初めて『あ、`lib/` パス足すだけだったじゃん』って笑える。", "timing": 14},
+        {"ja": "そのためには、降りなきゃいけません。最初から正解を選ぶんじゃなくて。", "timing": 17},
+        {"ja": "……人生も Ren'Py も、スキップしないと後で分かるものなんでしょう。", "timing": 20}
+      ]
+    },
+    {
+      "id": "60_encore",
+      "title": "アンコール",
+      "delivery": "encore",
+      "lines": [
+        {"ja": "最後に1つ。", "timing": 0},
+        {"ja": "MCP Python SDK 2.0.0 の `__version__` 属性は `AttributeError` になります。", "timing": 2},
+        {"ja": "import は成功するのに `print(mcp.__version__)` は落ちる。", "timing": 5},
+        {"ja": "『ないない』で作られた MCP だもの、`__version__` がなくても当然ですよね。", "timing": 8},
+        {"ja": "ありがとうございました。", "timing": 11}
+      ]
+    }
+  ],
+  "tech_memo": {
+    "summary": "Ren'Py SDK を .venv と組み合わせて使う際、純粋な CLI ラッパー・MCP サーバー・SDK 直 import の3方式を検討した結果、SDK 直 import がもっともシンプルだった",
+    "three_routes": {
+      "cli": {
+        "description": "renpy-cli パッケージを作り CLI コマンドとして提供",
+        "pros": ["ユーザーが直感的に使える", "シェルスクリプトと相性がいい"],
+        "cons": ["pygame_sdl2 ビルド沼", "GUI を持たないバッチ動作用 Python の調整が必要", "Ren'Py SDK 依存の解決が煩雑"]
+      },
+      "mcp": {
+        "description": "FastMCP / MCPServer を使い AI アシスタント経由で操作",
+        "pros": ["AI から natural language で操作可能", "ツール単位の粒度で exposing できる"],
+        "cons": ["MCP SDK v1 と v2 で import path が違う（FastMCP vs MCPServer）", "MCP クライアントが必要", "オーバーヘッドが大きい"]
+      },
+      "sdk_direct": {
+        "description": "Ren'Py SDK の lib/ を sys.path に足して直接 import renpy",
+        "pros": ["もっともシンプル", "追加ラッパー不要", "SDK の全機能にアクセス可能", ".venv との共存も easy"],
+        "cons": ["SDK ディレクトリの場所に依存する", "pygame_sdl2 のビルド済みバイナリが必要（SDK に同梱）", "Ren'Py のバージョンアップ時にパスが変わる可能性"]
+      }
+    },
+    "winning_route": "sdk_direct",
+    "winning_reason": "Ren'Py SDK には pygame_sdl2 のビルド済みバイナリが同梱されており、lib/<platform>-<python_version>/ を sys.path に足すだけで import renpy が動く。CLI も MCP もその上に乗る薄いレイヤーで済む",
+    "env_config_example": "export PYTHONPATH=/home/bons/renpy-8.3.6-sdk/lib/linux-x86_64-3.9:$PYTHONPATH",
+    "verify_snippet": "python3 -c 'import sys; sys.path.insert(0, \"lib/linux-x86_64-3.9\"); import renpy; print(renpy.version)'"
+  }
+}
